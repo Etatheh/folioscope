@@ -10,8 +10,9 @@ import WatchlistNavButton from "./watchlist/WatchlistNavButton";
 import { useAuthModal } from "./auth/AuthModalProvider";
 import { useSession } from "@/lib/use-session";
 import type { Lang } from "@/lib/i18n";
+import { marketingPrimary } from "./ui/marketing-actions";
 
-export default function Navbar({ lang: requestedLang }: { lang?: Lang }) {
+export default function Navbar({ lang: requestedLang, marketingSignup = false }: { lang?: Lang; marketingSignup?: boolean }) {
   const savedLang = useLanguage();
   const lang = requestedLang ?? savedLang;
   const navLinks = [
@@ -68,7 +69,7 @@ export default function Navbar({ lang: requestedLang }: { lang?: Lang }) {
                 <button
                   type="button"
                   onClick={() => openAuthModal({ mode: "signup", lang })}
-                  className="btn-primary whitespace-nowrap rounded-full px-5 py-2 text-sm font-medium text-white"
+                  className={marketingSignup ? `${marketingPrimary} px-5 whitespace-nowrap` : "btn-primary whitespace-nowrap rounded-full px-5 py-2 text-sm font-medium text-white"}
                 >
                   {lang === "zh" ? "免费开始" : "Get started"}
                 </button>
@@ -138,7 +139,7 @@ export default function Navbar({ lang: requestedLang }: { lang?: Lang }) {
                     setOpen(false);
                     openAuthModal({ mode: "signup", lang });
                   }}
-                  className="block w-full btn-primary whitespace-nowrap rounded-full px-5 py-2.5 text-center text-sm font-medium text-white"
+                  className={marketingSignup ? `${marketingPrimary} w-full px-5 whitespace-nowrap` : "block w-full btn-primary whitespace-nowrap rounded-full px-5 py-2.5 text-center text-sm font-medium text-white"}
                 >
                   {lang === "zh" ? "免费开始" : "Get started"}
                 </button>

@@ -14,6 +14,7 @@ import { TiltPreview, FeatureRail, ResearchStory } from "@/components/landing/La
 import { Reveal, StaggerGroup } from "@/components/ui/Reveal";
 import styles from "@/components/landing/landing.module.css";
 import FeatureMicroUI from "@/components/landing/FeatureMicroUI";
+import { marketingPrimary, marketingSecondary } from "@/components/ui/marketing-actions";
 
 export const metadata = {
   title: { absolute: "FolioScope — Quantitative Market Research" },
@@ -55,10 +56,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
             : "Backtest U.S. equities, ETFs, and DCA strategies across market cycles—combining institutional risk metrics with filing-level research in one workspace."}
         </Reveal>
         <Reveal inherit className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link href="/dashboard" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-8 py-3.5 text-sm font-semibold text-[#09090B] transition-colors duration-200 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300">
+          <Link href="/dashboard" className={`${marketingPrimary} px-8 py-3.5`}>
             {zh ? "进入看板" : "Launch Dashboard"}
           </Link>
-          <Link href="/register" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-200 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300">
+          <Link href="/register" className={`${marketingSecondary} px-8 py-3.5`}>
             {zh ? "免费开始" : "Get started — it's free"}
           </Link>
         </Reveal>

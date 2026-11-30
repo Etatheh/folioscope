@@ -8,8 +8,8 @@ export const dynamic = "force-static";
 export default function BlogLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Navbar />
-      <main className="mx-auto min-h-screen max-w-5xl px-6 pt-36 pb-24 sm:px-8 sm:pt-44">
+      <Navbar marketingSignup />
+      <main className="mx-auto min-h-screen max-w-5xl px-6 pt-36 pb-24 font-sans sm:px-8 sm:pt-44 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:focus-visible:outline-purple-300">
         {children}
       </main>
       <SiteFooter />

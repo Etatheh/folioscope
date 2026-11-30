@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import SimulatorChart from "@/components/simulator/SimulatorChart";
 import { fmtMoney, fmtPct } from "@/components/dca/engine";
+import { marketingSecondary } from "@/components/ui/marketing-actions";
 import { blogPresets, type BlogBacktest, type BlogPresetId } from "@/lib/blog-backtests";
 
 export default function BlogBacktestEmbed({ preset }: { preset: BlogPresetId }) {
@@ -59,7 +60,7 @@ export default function BlogBacktestEmbed({ preset }: { preset: BlogPresetId }) 
     : <div className="grid min-h-64 place-content-center gap-2 text-center text-sm text-slate-300">
       <p role="status">{failed ? "Historical prices are temporarily unavailable." : "Loading historical prices…"}</p>
       {failed && <button type="button" onClick={() => { setFailed(false); setAttempt(value => value + 1); }}
-        className="min-h-11 cursor-pointer text-violet-300 underline">Retry chart</button>}
+        className={`${marketingSecondary} mx-auto cursor-pointer px-5`}>Retry chart</button>}
       <noscript>Enable JavaScript to explore the chart.</noscript>
     </div>}
     <p className="mt-4 text-xs leading-relaxed text-slate-300">
@@ -67,6 +68,6 @@ export default function BlogBacktestEmbed({ preset }: { preset: BlogPresetId }) 
       SPY tracks the S&amp;P 500. Price changes only, excluding cash distributions. {staged && "Uninvested cash earns 0%. "}
       Educational &amp; illustrative — not investment advice.
     </p>
-    <Link href="/dashboard?view=simulator" prefetch={false} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-violet-200 px-5 text-sm font-semibold text-slate-950 hover:bg-violet-100">Open in Simulator ↗</Link>
+    <Link href="/dashboard?view=simulator" prefetch={false} className={`${marketingSecondary} mt-4 px-5`}>Open in Simulator ↗</Link>
   </figure>;
 }

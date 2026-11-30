@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal, StaggerGroup } from "@/components/ui/Reveal";
+import { marketingSecondary } from "@/components/ui/marketing-actions";
 import { formatPostDate, getAllPosts } from "@/lib/blog";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -20,8 +21,8 @@ export default function BlogPage() {
     <>
       <header className="mb-14 max-w-2xl">
         <p className="mb-5 text-sm tracking-widest text-violet-300">THE FOLIOSCOPE BLOG</p>
-        <h1 className="text-4xl font-semibold tracking-tight text-zinc-50 sm:text-6xl">
-          A clearer <span className="gradient-text">perspective.</span>
+        <h1 className="text-4xl font-bold leading-tight tracking-tight text-balance text-zinc-50 sm:text-6xl">
+          A clearer <span className="bg-linear-to-r from-white via-zinc-100 to-purple-300 bg-clip-text text-transparent">perspective.</span>
         </h1>
         <p className="mt-6 text-lg leading-8 text-zinc-400">Ideas, guides, and research notes for exploring portfolios and understanding the bigger picture.</p>
       </header>
@@ -33,7 +34,7 @@ export default function BlogPage() {
               <Link href={`/blog/${slug}`} className="transition-colors hover:text-violet-300">{meta.title}</Link>
             </h2>
             <p className="mt-4 mb-8 leading-7 text-zinc-400">{meta.description}</p>
-            <Link href={`/blog/${slug}`} aria-label={`Read ${meta.title}`} className="mt-auto w-fit text-sm font-medium text-violet-300 transition-colors hover:text-violet-200">Read article →</Link>
+            <Link href={`/blog/${slug}`} aria-label={`Read ${meta.title}`} className={`${marketingSecondary} mt-auto self-start px-5`}>Read article →</Link>
           </Reveal>
         ))}
         {posts.length === 0 && <p className="text-zinc-400">Research notes are on their way. Check back soon.</p>}
