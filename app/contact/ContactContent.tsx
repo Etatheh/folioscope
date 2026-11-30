@@ -2,14 +2,13 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Reveal, StaggerGroup } from "@/components/ui/Reveal";
+import { CONTACT_EMAIL } from "@/lib/site";
 import styles from "./contact.module.css";
 
-// Edit contact details here. Replace the example.com URLs before enabling socials.
 const SUPPORT_EMAIL = "support@folioscope.live";
 const SOCIAL_LINKS = [
-  { name: "X / Twitter", icon: "x", href: "https://example.com/folioscope/x", detail: "Notes & updates" },
-  { name: "GitHub", icon: "github", href: "https://example.com/folioscope/github", detail: "Follow the build" },
-  { name: "Discord", icon: "discord", href: "https://example.com/folioscope/discord", detail: "Join the conversation" },
+  { name: "X", icon: "x", href: "https://x.com/FolioScope_HQ", detail: "@FolioScope_HQ" },
+  { name: "Reddit", icon: "reddit", href: "https://www.reddit.com/user/Spirited-Primary78/", detail: "u/Spirited-Primary78" },
 ] as const;
 const TOPICS = ["General inquiry", "Product support", "Feedback & ideas", "Partnerships"] as const;
 
@@ -25,8 +24,7 @@ function Icon({ name, className = "" }: { name: string; className?: string }) {
     message: <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />,
     chevron: <path d="m7 10 5 5 5-5" />,
     x: <><path d="m4 3 12.5 18H20L7.5 3H4Z" /><path d="m20 3-7 8M4 21l7-8" /></>,
-    github: <><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.3 5.6-6A4.7 4.7 0 0 0 18.5 7a4.3 4.3 0 0 0-.1-3.3S17.3 3.4 15 5a11.5 11.5 0 0 0-6 0C6.7 3.4 5.6 3.7 5.6 3.7A4.3 4.3 0 0 0 5.5 7a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V22" /></>,
-    discord: <><path d="M8 5.5a16 16 0 0 0-4 1.3C2.4 9.2 1.8 12 2 15a16 16 0 0 0 5 2.5l1-1.7m8-10.3a16 16 0 0 1 4 1.3c1.6 2.4 2.2 5.2 2 8.2a16 16 0 0 1-5 2.5l-1-1.7M7 6.5a18 18 0 0 1 10 0M7 15a13 13 0 0 0 10 0" /><circle cx="8.5" cy="11.5" r="1" /><circle cx="15.5" cy="11.5" r="1" /></>,
+    reddit: <><ellipse cx="12" cy="14.5" rx="7.5" ry="5" /><path d="m12 9.5 1.5-5 4 1M4.5 14.5a2 2 0 1 1 1.2-3.6m12.6 0a2 2 0 1 1 1.2 3.6m-10 2a4.5 4.5 0 0 0 5 0" /><circle cx="19" cy="6" r="1.5" /><circle cx="9" cy="13.5" r=".75" /><circle cx="15" cy="13.5" r=".75" /></>,
   };
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`h-5 w-5 shrink-0 ${className}`}>{paths[name]}</svg>;
 }
@@ -141,13 +139,21 @@ export default function ContactContent() {
           <p className="mt-3 leading-7 text-zinc-400">Follow along as FolioScope takes shape.</p>
           <div className="mt-6 grid gap-2">
             {SOCIAL_LINKS.map((social) => (
-              <a key={social.icon} href={social.href} target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label={`${social.name} (placeholder, opens in a new tab)`}>
+              <a key={social.icon} href={social.href} target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label={`${social.name} ${social.detail} (opens in a new tab)`}>
                 <span className={styles.socialIcon}><Icon name={social.icon} /></span>
                 <span><span className="block text-sm font-medium text-zinc-100">{social.name}</span><span className="mt-0.5 block text-sm text-zinc-400">{social.detail}</span></span>
               </a>
             ))}
           </div>
-          <p className="mt-5 text-xs text-zinc-500">Social channels coming soon.</p>
+        </section></Reveal>
+
+        <Reveal inherit><section aria-labelledby="developer-heading" className={`${styles.card} p-7 sm:p-8`}>
+          <h2 id="developer-heading" className="text-xl font-semibold tracking-tight text-zinc-50">Contact the developer</h2>
+          <p className="mt-3 leading-7 text-zinc-400">Report a technical issue or share an integration idea.</p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={`${styles.secondaryButton} ${styles.email} mt-5 max-w-full`}>
+            <Icon name="mail" className="!h-4 !w-4" />
+            <span className="min-w-0">{CONTACT_EMAIL}</span>
+          </a>
         </section></Reveal>
       </div>
 
