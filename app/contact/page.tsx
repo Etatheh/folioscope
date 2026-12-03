@@ -2,7 +2,7 @@ import BrandLogo from "@/components/BrandLogo";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SEO_SITE_URL } from "@/lib/site";
 import ContactContent from "./ContactContent";
 
 const description = "Questions, feedback, or an idea for FolioScope? Get in touch with us directly.";
@@ -12,8 +12,8 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Contact",
   description,
-  alternates: { canonical: `${SITE_URL}/contact` },
-  openGraph: { title: `Contact ${SITE_NAME}`, description, url: `${SITE_URL}/contact`, type: "website" },
+  alternates: { canonical: `${SEO_SITE_URL}/contact` },
+  openGraph: { title: `Contact ${SITE_NAME}`, description, url: `${SEO_SITE_URL}/contact`, type: "website" },
   twitter: { card: "summary", title: `Contact ${SITE_NAME}`, description },
 };
 

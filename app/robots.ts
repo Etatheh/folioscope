@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SEO_SITE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: ["/", "/blog"],
       disallow: ["/dashboard", "/api"],
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: `${SEO_SITE_URL}/sitemap.xml`,
   };
 }

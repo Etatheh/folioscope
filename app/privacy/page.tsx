@@ -1,7 +1,8 @@
 import LegalPage from "@/components/legal/LegalPage";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, SEO_SITE_URL, SITE_URL } from "@/lib/site";
 
 export const metadata = {
+  alternates: { canonical: `${SEO_SITE_URL}/privacy` },
   title: "Privacy Policy",
   description:
     "FolioScope Privacy Policy covering account data, watchlists, subscriptions, infrastructure providers and account deletion.",

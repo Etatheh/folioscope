@@ -1,7 +1,8 @@
 import LegalPage from "@/components/legal/LegalPage";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, SEO_SITE_URL } from "@/lib/site";
 
 export const metadata = {
+  alternates: { canonical: `${SEO_SITE_URL}/refund` },
   title: "Refund Policy",
   description:
     "FolioScope refund policy covering the 7-day first-time purchase guarantee, cancellation and renewals.",

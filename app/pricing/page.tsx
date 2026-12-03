@@ -5,12 +5,9 @@ import BackgroundEffects from "@/components/BackgroundEffects";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import PricingPlans from "@/components/pricing/PricingPlans";
+import { pricingMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Pricing",
-  description:
-    "Compare FolioScope Free and Pro plans. Prices in USD, with full-market search, multi-market data and AI financial report summaries.",
-};
+export const metadata = pricingMetadata;
 
 const faqs = [
   {

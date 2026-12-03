@@ -9,7 +9,7 @@ import { WatchlistProvider } from "@/components/watchlist/WatchlistProvider";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
-  SITE_URL,
+  SEO_SITE_URL,
 } from "@/lib/site";
 import "./globals.css";
 
@@ -21,7 +21,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(SEO_SITE_URL),
   title: {
     default: `${SITE_NAME} — Quantitative Market Research`,
     template: `%s | ${SITE_NAME}`,
@@ -33,7 +33,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    url: SITE_URL,
     title: `${SITE_NAME} — Quantitative Market Research`,
     description: SITE_DESCRIPTION,
   },

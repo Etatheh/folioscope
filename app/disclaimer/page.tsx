@@ -1,7 +1,8 @@
 import LegalPage from "@/components/legal/LegalPage";
-import { SITE_URL } from "@/lib/site";
+import { SEO_SITE_URL, SITE_URL } from "@/lib/site";
 
 export const metadata = {
+  alternates: { canonical: `${SEO_SITE_URL}/disclaimer` },
   title: "Financial & Backtesting Disclaimer",
   description:
     "FolioScope financial, backtesting, market data and AI-generated content disclaimer.",
