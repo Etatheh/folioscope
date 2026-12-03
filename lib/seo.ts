@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PLANS_CONFIG } from "@/config/plans";
-import { SITE_DISCLAIMER, SITE_NAME, SITE_URL } from "./site";
+import { SEO_SITE_URL, SITE_DESCRIPTION, SITE_DISCLAIMER, SITE_NAME } from "./site";
 
 const { free, pro } = PLANS_CONFIG;
 const proMonthlyPrice = pro.prices.monthly.toFixed(2);
@@ -9,7 +9,7 @@ const description =
 
 /** Shared layout defaults. Each page supplies its own title and canonical URL. */
 export const siteMetadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(SEO_SITE_URL),
   applicationName: SITE_NAME,
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description,
@@ -23,33 +23,36 @@ export const siteMetadata: Metadata = {
 };
 
 function publicPageMetadata(path: string, title: string, summary: string): Metadata {
-  const url = new URL(path, SITE_URL).href;
+  const url = new URL(path, SEO_SITE_URL).href;
   return {
     title: { absolute: title },
     description: summary,
     alternates: { canonical: url },
     openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", url, title, description: summary },
-    twitter: { card: "summary", title, description: summary },
+    twitter: { card: "summary_large_image", title, description: summary },
   };
 }
 
 export const homeMetadata = publicPageMetadata(
-  "/", "Visual Portfolio Backtesting & DCA Simulator | FolioScope", description,
+  "/", `${SITE_NAME} — Quantitative Market Research`, SITE_DESCRIPTION,
 );
 
-export const pricingMetadata = publicPageMetadata(
-  "/pricing", "Free and Pro Plans | FolioScope",
-  `Compare Free and Pro portfolio backtesting limits, index DCA tools, and AI research features. FolioScope Pro costs $${proMonthlyPrice} per month.`,
-);
+export const pricingMetadata: Metadata = {
+  ...publicPageMetadata(
+    "/pricing", `Pricing | ${SITE_NAME}`,
+    "Compare FolioScope Free and Pro plans. Prices in USD, with full-market search, multi-market data and AI financial report summaries.",
+  ),
+  title: "Pricing",
+};
 
 export function buildSoftwareApplicationJsonLd() {
-  const pricingUrl = `${SITE_URL}/pricing`;
+  const pricingUrl = `${SEO_SITE_URL}/pricing`;
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "@id": `${SITE_URL}/#software`,
+    "@id": `${SEO_SITE_URL}/#software`,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: SEO_SITE_URL,
     description,
     applicationCategory: "FinanceApplication",
     operatingSystem: "Web",

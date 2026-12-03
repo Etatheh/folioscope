@@ -9,17 +9,14 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { parseLang } from "@/lib/i18n";
 import { LANG_COOKIE } from "@/lib/lang-pref";
 import { PLANS_CONFIG, getBillingCopy, getPlanFeatures } from "@/config/plans";
-import { SITE_DESCRIPTION } from "@/lib/site";
+import { homeMetadata } from "@/lib/seo";
 import { TiltPreview, FeatureRail, ResearchStory } from "@/components/landing/LandingMotion";
 import { Reveal, StaggerGroup } from "@/components/ui/Reveal";
 import styles from "@/components/landing/landing.module.css";
 import FeatureMicroUI from "@/components/landing/FeatureMicroUI";
 import { marketingPrimary, marketingSecondary } from "@/components/ui/marketing-actions";
 
-export const metadata = {
-  title: { absolute: "FolioScope — Quantitative Market Research" },
-  description: SITE_DESCRIPTION,
-};
+export const metadata = homeMetadata;
 
 const featureContent: { icon: IconName; en: [string, string]; zh: [string, string] }[] = [
   { icon: "us", en: ["US markets, front and center", "Real-time US indices and stocks — Dow, Nasdaq, S&P 500 and Nasdaq 100 — with daily candlesticks and technical indicators."], zh: ["美股行情，尽在眼前", "观察道琼斯、纳斯达克、标普 500 与纳斯达克 100 等美股指数和个股，结合日 K 线与技术指标。"] },

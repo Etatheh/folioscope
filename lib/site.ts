@@ -1,5 +1,7 @@
 export const SITE_NAME = "FolioScope";
 export const SITE_URL = "https://folioscope.live";
+// Public indexing uses the www host that Vercel serves after the apex redirect.
+export const SEO_SITE_URL = "https://www.folioscope.live";
 /**
  * OAuth providers and hosted checkout returns must always target the canonical
  * production origin. Preview origins are intentionally never accepted here.

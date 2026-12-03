@@ -3,15 +3,15 @@ import Link from "next/link";
 import { Reveal, StaggerGroup } from "@/components/ui/Reveal";
 import { marketingSecondary } from "@/components/ui/marketing-actions";
 import { formatPostDate, getAllPosts } from "@/lib/blog";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SEO_SITE_URL } from "@/lib/site";
 
 const description = "Perspectives on portfolio backtesting, market research, and building a clearer investment research workflow with FolioScope.";
 
 export const metadata: Metadata = {
   title: "Blog",
   description,
-  alternates: { canonical: `${SITE_URL}/blog` },
-  openGraph: { title: `${SITE_NAME} Blog`, description, url: `${SITE_URL}/blog`, type: "website" },
+  alternates: { canonical: `${SEO_SITE_URL}/blog` },
+  openGraph: { title: `${SITE_NAME} Blog`, description, url: `${SEO_SITE_URL}/blog`, type: "website" },
   twitter: { card: "summary", title: `${SITE_NAME} Blog`, description },
 };
 

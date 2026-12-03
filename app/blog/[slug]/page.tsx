@@ -5,7 +5,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import BlogBacktestEmbed from "@/components/blog/BlogBacktestEmbed";
 import { marketingPrimary } from "@/components/ui/marketing-actions";
 import { formatPostDate, getAllPosts, getPostBySlug } from "@/lib/blog";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SEO_SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,11 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: meta.title },
     description: meta.description,
-    alternates: { canonical: `${SITE_URL}/blog/${slug}` },
+    alternates: { canonical: `${SEO_SITE_URL}/blog/${slug}` },
     openGraph: {
       title: meta.title,
       description: meta.description,
-      url: `${SITE_URL}/blog/${slug}`,
+      url: `${SEO_SITE_URL}/blog/${slug}`,
       siteName: SITE_NAME,
       type: "article",
       publishedTime: `${meta.date}T00:00:00Z`,
