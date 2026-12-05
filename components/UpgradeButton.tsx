@@ -38,7 +38,7 @@ export default function UpgradeButton({ planId }: { planId: "free" | "pro" }) {
     return (
       <Link
         href="/register"
-        className="btn-primary mt-8 block rounded-full py-3 text-center text-sm font-medium text-white"
+        className="btn-primary mt-8 block rounded-full py-3 text-center text-sm font-medium"
       >
         Sign up, then upgrade
       </Link>

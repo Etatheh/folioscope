@@ -44,7 +44,7 @@ function EmptyCard({
         <button
           type="button"
           onClick={onCta}
-          className="btn-primary mt-1 rounded-full px-4 py-1.5 text-[11px] font-semibold text-white"
+          className="btn-primary mt-1 rounded-full px-4 py-1.5 text-[11px] font-semibold"
         >
           {cta}
         </button>

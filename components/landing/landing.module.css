@@ -26,11 +26,12 @@
 .workspaceReport { padding: 1.25rem; border: 1px solid #a78bfa20; border-radius: .75rem; background: linear-gradient(150deg, #a78bfa09, transparent); }
 .previewSidebar { width: 12rem; flex-shrink: 0; display: flex; flex-direction: column; padding: 2rem 1.25rem; border-right: 1px solid #ffffff09; }
 .previewSidebar button { text-align: left; padding: .8rem; color: #94a3b8; font-size: .875rem; border-radius: .5rem; }
-.previewSidebar .sideActive { background: #a78bfa12; color: #ddd6fe; }
+.previewSidebar .sideActive { background: var(--button-light-background); color: var(--button-light-foreground); }
+.previewSidebar .sideActive:hover { background: var(--button-light-hover); }
 .previewContent { min-width: 0; flex: 1; padding: 1.5rem 2rem; }
 .previewTabs { display: flex; gap: 1.25rem; padding-bottom: 1.2rem; }
 .previewTabs button { color: #64748b; font-size: .875rem; padding-bottom: .5rem; border-bottom: 1px solid transparent; }
-.previewTabs button[aria-selected="true"] { color: #ddd6fe; border-bottom-color: #a78bfa; }
+.previewTabs button[aria-selected="true"] { color: white; border-bottom-color: white; }
 .demoPanel { min-height: 25rem; }
 .demoChart { width: 100%; height: 14rem; margin-top: 1rem; }
 .demoChart { overflow: visible; }
@@ -51,7 +52,7 @@
 .story { display: grid; grid-template-columns: .85fr 1.15fr; gap: 4rem; align-items: start; margin-top: 1rem; }
 .step { min-height: 27rem; padding: 5rem 0; }
 .stepButton { position: relative; display: block; text-align: left; padding-left: 1.4rem; }
-.stepLine { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(#c4b5fd,#8b5cf6); transition: opacity 400ms; }
+.stepLine { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: white; transition: opacity 400ms; }
 .sticky { position: sticky; top: 9rem; padding-top: 3rem; }
 .compact .previewContent { padding: 1.25rem; }
 .compact .demoChart { height: 12rem; }

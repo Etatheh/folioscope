@@ -95,7 +95,7 @@ export default async function JourneyPage() {
                 </div>
                 <Link
                   href={`/journey/${latestPost.category}/${latestPost.slug}`}
-                  className="btn-primary mt-6 inline-flex rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+                  className="btn-primary mt-6 inline-flex rounded-full px-5 py-2.5 text-sm font-semibold"
                 >
                   Read the note
                 </Link>

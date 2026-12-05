@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 
 import AccountModal from "@/components/account/AccountModal";
 import LangToggle from "@/components/LangToggle";
+import simulatorStyles from "@/components/simulator/simulator.module.css";
 import UserMenu from "@/components/UserMenu";
 import { useAuthModal } from "@/components/auth/AuthModalProvider";
 import ProUpgradeButton from "@/components/ui/ProUpgradeButton";
@@ -118,7 +119,7 @@ export default function DashboardShell({
   const badge = isAdmin ? t.admin : isPro ? t.pro : t.free;
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#060A14]">
+    <div className={`relative min-h-screen overflow-x-clip ${view === "simulator" ? simulatorStyles.page : "bg-[#060A14]"}`}>
 
       {mobileOpen && (
         <button

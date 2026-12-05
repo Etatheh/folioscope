@@ -14,7 +14,7 @@ export default function LangToggle({ lang, path, query }: { lang: Lang; path?: s
     window.location.assign(url.pathname + url.search + url.hash);
   }} aria-label={lang === "zh" ? "切换到英文" : "Switch to Chinese"}
     title={lang === "zh" ? "切换到英文" : "Switch to Chinese"}
-    className="glass inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[11px] font-semibold tracking-wide text-slate-300 transition hover:border-purple-400/40 hover:text-white">
+    className="glass inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[11px] font-semibold tracking-wide text-slate-300 transition hover:border-white/40 hover:text-white">
     <span aria-hidden className="text-[12px] leading-none">🌐</span>
     <span>{lang === "zh" ? "ZH" : "EN"}</span>
   </button>;

@@ -201,7 +201,7 @@ export default function DcaBacktestCard({
                     onClick={() => setTarget(opt.key)}
                     className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
                       selected
-                        ? "bg-gradient-to-r from-blue-500/30 to-purple-500/30 text-white ring-1 ring-purple-400/30"
+                        ? "button-light"
                         : "text-slate-500 hover:text-slate-200"
                     }`}
                   >

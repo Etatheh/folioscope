@@ -81,7 +81,7 @@ export default function UserMenu({ lang }: { lang: Lang }) {
       <button
         type="button"
         onClick={() => openAuthModal({ mode: "login", lang })}
-        className="btn-primary inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-xs font-medium text-white"
+        className="btn-primary inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-xs font-medium"
       >
         {t.login}
       </button>
@@ -124,7 +124,7 @@ export default function UserMenu({ lang }: { lang: Lang }) {
         aria-expanded={open}
         aria-label={t.menuLabel}
         className={`glass flex h-9 items-center gap-2 whitespace-nowrap rounded-full py-1 pl-1 pr-2 transition ${
-          open ? "border-purple-400/40 text-white" : "hover:border-purple-400/30"
+          open ? "border-white/40 text-white" : "hover:border-white/30"
         }`}
       >
         <UserAvatar

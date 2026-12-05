@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-12-05 - 全站按钮与午夜蓝回测界面
+
+1. **日期与版本主题**：2026-12-05，全站按钮配色统一与投资回测工作台样式更新。
+2. **核心改动内容**：将站内紫色主按钮统一为首页的白底样式，并为回测工作台应用午夜蓝面板、低饱和靛蓝选中态和琥珀色 PRO 标签。持仓圆点、滑块和环形图使用同一配色，添加资产入口采用虚线边框及不透明下拉面板。
+3. **涉及的核心文件路径**：`app/globals.css`、`components/ui/marketing-actions.ts`、`components/dashboard/DashboardShell.tsx`、`components/simulator/SimulatorWorkbench.tsx`、`components/simulator/simulator.module.css`、`components/simulator/allocation.ts`。
+4. **架构与设计约定（Do Not Break）**：回测主题按视图生效。保留布局、持仓权重与回测计算、交互状态和现有权限规则。
+
+---
+
 ## 2026-12-03 - Google Search Console 所有权验证
 
 1. **日期与版本主题**：2026-12-03，验证 www 站点的 Google Search Console 所有权。

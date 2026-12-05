@@ -128,7 +128,7 @@ export function ResearchStory({ lang }: { lang: Lang }) {
     <div className={styles.steps}>{steps.map(([title, desc], i) => <div key={title} data-step={i} className={styles.step}>
       <Reveal><button type="button" aria-pressed={active === i} onClick={() => setActive(i)} className={styles.stepButton}>
         <span className={styles.stepLine} style={{ opacity: active === i ? 1 : 0.2 }} />
-        <span className="block text-sm tracking-widest text-violet-300">{["MARKETS", "SIMULATOR", "AI RESEARCH"][i]}</span>
+        <span className="block text-sm tracking-widest text-zinc-200">{["MARKETS", "SIMULATOR", "AI RESEARCH"][i]}</span>
         <span className="mt-5 block text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">{title}</span>
       </button>
       <p className="mt-5 max-w-md text-base leading-8 text-slate-400">{desc}</p></Reveal>

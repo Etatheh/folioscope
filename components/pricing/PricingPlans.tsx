@@ -156,7 +156,7 @@ export default function PricingPlans({ lang = "en" }: { lang?: Lang }) {
               onClick={() => setCycle("monthly")}
               className={`rounded-full px-3 py-1.5 text-center text-[11px] font-medium transition ${
                 cycle === "monthly"
-                  ? "bg-gradient-to-r from-purple-500/40 to-blue-500/30 text-white ring-1 ring-purple-400/40"
+                  ? "button-light"
                   : "text-slate-400 hover:text-slate-200"
               }`}
             >
@@ -169,7 +169,7 @@ export default function PricingPlans({ lang = "en" }: { lang?: Lang }) {
               onClick={() => setCycle("yearly")}
               className={`rounded-full px-3 py-1.5 text-center text-[11px] font-medium transition ${
                 cycle === "yearly"
-                  ? "bg-gradient-to-r from-purple-500/40 to-blue-500/30 text-white ring-1 ring-purple-400/40"
+                  ? "button-light"
                   : "text-slate-400 hover:text-slate-200"
               }`}
             >
@@ -210,7 +210,7 @@ export default function PricingPlans({ lang = "en" }: { lang?: Lang }) {
             type="button"
             onClick={handleUpgrade}
             disabled={status === "busy"}
-            className="btn-primary mt-8 block w-full rounded-full py-3 text-center text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-primary mt-8 block w-full rounded-full py-3 text-center text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {status === "busy"
               ? (zh ? "正在打开结算…" : "Opening checkout…")

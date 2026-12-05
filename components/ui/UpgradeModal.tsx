@@ -296,7 +296,7 @@ export default function UpgradeModal({
               handleClose();
               openAuthModal({ mode: "signup", lang });
             }}
-            className="btn-primary block w-full whitespace-nowrap rounded-full py-3 text-center text-sm font-semibold text-white"
+            className="btn-primary block w-full whitespace-nowrap rounded-full py-3 text-center text-sm font-semibold"
           >
             {t.login}
           </button>
@@ -309,7 +309,7 @@ export default function UpgradeModal({
             type="button"
             onClick={handleUpgrade}
             disabled={status === "busy" || !ready}
-            className="btn-primary w-full rounded-full py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn-primary w-full rounded-full py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           >
             {ctaLabel}
           </button>

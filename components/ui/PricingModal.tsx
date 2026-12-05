@@ -342,7 +342,7 @@ export default function PricingModal({
                     onClick={() => setCycle(option)}
                     className={`rounded-full px-3 py-2 text-center leading-tight transition ${
                       active
-                        ? "bg-gradient-to-r from-purple-500/35 to-blue-500/25 text-white ring-1 ring-purple-400/35"
+                        ? "button-light"
                         : "text-slate-400 hover:text-slate-200"
                     }`}
                   >
@@ -351,7 +351,7 @@ export default function PricingModal({
                     </span>
                     <span
                       className={`mt-0.5 block text-[10px] ${
-                        active ? "text-white/70" : "text-slate-500"
+                        active ? "text-zinc-600" : "text-slate-500"
                       }`}
                     >
                       {getBillingCopy("pro", option, lang).note}

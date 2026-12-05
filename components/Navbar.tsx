@@ -69,7 +69,7 @@ export default function Navbar({ lang: requestedLang, marketingSignup = false }:
                 <button
                   type="button"
                   onClick={() => openAuthModal({ mode: "signup", lang })}
-                  className={marketingSignup ? `${marketingPrimary} px-5 whitespace-nowrap` : "btn-primary whitespace-nowrap rounded-full px-5 py-2 text-sm font-medium text-white"}
+                  className={marketingSignup ? `${marketingPrimary} px-5 whitespace-nowrap` : "btn-primary whitespace-nowrap rounded-full px-5 py-2 text-sm font-medium"}
                 >
                   {lang === "zh" ? "免费开始" : "Get started"}
                 </button>
@@ -85,7 +85,7 @@ export default function Navbar({ lang: requestedLang, marketingSignup = false }:
               aria-label={lang === "zh" ? "切换菜单" : "Toggle menu"}
               aria-expanded={open}
               onClick={() => setOpen(!open)}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-purple-500/20 text-slate-300 transition-colors hover:border-purple-500/40 hover:text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-slate-300 transition-colors hover:border-white/40 hover:text-white"
             >
               <svg
                 className="h-5 w-5"
@@ -115,7 +115,7 @@ export default function Navbar({ lang: requestedLang, marketingSignup = false }:
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm text-slate-400 transition-colors hover:bg-purple-500/10 hover:text-white"
+                  className="block rounded-lg px-3 py-2.5 text-sm text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
                 >
                   {link.label}
                 </Link>
@@ -129,7 +129,7 @@ export default function Navbar({ lang: requestedLang, marketingSignup = false }:
                     setOpen(false);
                     openAuthModal({ mode: "login", lang });
                   }}
-                  className="block w-full whitespace-nowrap rounded-full border border-white/10 px-5 py-2.5 text-center text-sm font-medium text-slate-300 transition hover:border-purple-400/30 hover:text-white"
+                  className="block w-full whitespace-nowrap rounded-full border border-white/10 px-5 py-2.5 text-center text-sm font-medium text-slate-300 transition hover:border-white/30 hover:text-white"
                 >
                   {lang === "zh" ? "登录" : "Log in"}
                 </button>
@@ -139,7 +139,7 @@ export default function Navbar({ lang: requestedLang, marketingSignup = false }:
                     setOpen(false);
                     openAuthModal({ mode: "signup", lang });
                   }}
-                  className={marketingSignup ? `${marketingPrimary} w-full px-5 whitespace-nowrap` : "block w-full btn-primary whitespace-nowrap rounded-full px-5 py-2.5 text-center text-sm font-medium text-white"}
+                  className={marketingSignup ? `${marketingPrimary} w-full px-5 whitespace-nowrap` : "block w-full btn-primary whitespace-nowrap rounded-full px-5 py-2.5 text-center text-sm font-medium"}
                 >
                   {lang === "zh" ? "免费开始" : "Get started"}
                 </button>

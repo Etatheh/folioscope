@@ -34,7 +34,8 @@
   transition: color 180ms ease;
 }
 
-.email:hover, .textButton:hover { color: #c7d2fe; }
+.email:hover { color: #c7d2fe; }
+.email.secondaryButton:hover, .textButton:hover { color: white; }
 
 .secondaryButton, .primaryButton {
   display: inline-flex;
@@ -52,15 +53,10 @@
 }
 
 .secondaryButton { color: #d4d4d8; background: rgb(255 255 255 / 3%); }
-.secondaryButton:hover { background: rgb(255 255 255 / 7%); border-color: rgb(165 180 252 / 35%); }
+.secondaryButton:hover { background: rgb(255 255 255 / 7%); border-color: rgb(255 255 255 / 35%); }
 
-.primaryButton {
-  color: white;
-  border-color: rgb(165 180 252 / 30%);
-  background: linear-gradient(180deg, #6366f1, #4f46e5);
-  box-shadow: 0 1px 0 inset rgb(255 255 255 / 12%), 0 4px 18px -8px rgb(99 102 241 / 60%);
-}
-.primaryButton:hover { background: linear-gradient(180deg, #7477f5, #5b52eb); box-shadow: 0 0 24px -8px rgb(99 102 241 / 65%); }
+.primaryButton { color: var(--button-light-foreground); background: var(--button-light-background); }
+.primaryButton:hover { background: var(--button-light-hover); }
 
 .socialLink {
   display: flex;

@@ -513,7 +513,7 @@ export default function AiAssistantDrawer({
                         <button
                           type="button"
                           onClick={() => openAuthModal({ mode: "login", lang })}
-                          className="rounded-full border border-purple-400/30 bg-gradient-to-r from-blue-500/15 to-purple-500/15 px-3 py-1.5 text-[11px] font-medium text-purple-100 transition hover:border-purple-400/60 hover:text-white"
+                          className="rounded-full border border-white button-light px-3 py-1.5 text-[11px] font-medium transition"
                         >
                           {lang === "zh" ? "登录后立即查看" : "Sign in for an instant read"}
                         </button>
@@ -526,7 +526,7 @@ export default function AiAssistantDrawer({
                         <button
                           type="button"
                           onClick={refresh}
-                          className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-slate-200 transition hover:border-purple-400/50 hover:text-white"
+                          className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-slate-200 transition hover:border-white/30 hover:text-white"
                         >
                           {lang === "zh" ? "重试" : "Try again"}
                         </button>
@@ -666,7 +666,7 @@ export default function AiAssistantDrawer({
                     type="button"
                     disabled={streaming}
                     onClick={() => send(action.prompt)}
-                    className="shrink-0 whitespace-nowrap rounded-full border border-purple-400/25 bg-gradient-to-r from-blue-500/10 to-purple-500/10 px-3 py-1.5 text-[11px] text-slate-300 transition hover:border-purple-400/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    className="shrink-0 whitespace-nowrap rounded-full border border-white button-light px-3 py-1.5 text-[11px] transition disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {action.label}
                   </button>
@@ -699,7 +699,7 @@ export default function AiAssistantDrawer({
                   <button
                     type="submit"
                     disabled={!input.trim()}
-                    className="btn-primary whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    className="btn-primary whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {t.send}
                   </button>

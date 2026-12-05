@@ -197,7 +197,7 @@ export default function MarketSearch({
           type="button"
           onClick={gate}
           aria-label={t.upgrade}
-          className="relative mt-2 block w-full overflow-hidden rounded-2xl border border-amber-300/20 bg-gradient-to-br from-amber-400/[0.05] via-white/[0.02] to-purple-500/[0.08] p-3 text-left"
+          className="relative mt-2 block w-full overflow-hidden rounded-2xl border border-amber-300/20 bg-gradient-to-br from-amber-400/[0.05] via-white/[0.02] to-white/[0.08] p-3 text-left"
         >
           <div aria-hidden className="pointer-events-none space-y-2 blur-[5px]">
             {EXAMPLES.map((symbol, index) => (
@@ -223,7 +223,7 @@ export default function MarketSearch({
             <span className="max-w-md text-[11px] leading-relaxed text-slate-400">
               {t.searchLockedBody}
             </span>
-            <span className="btn-primary mt-1 rounded-full px-4 py-1.5 text-[11px] font-semibold text-white">
+            <span className="btn-primary mt-1 rounded-full px-4 py-1.5 text-[11px] font-semibold">
               {t.upgrade}
             </span>
           </div>
@@ -288,7 +288,7 @@ export default function MarketSearch({
               key={symbol}
               type="button"
               onClick={() => changeQuery(symbol)}
-              className="rounded-full border border-white/10 px-2 py-0.5 text-[10px] text-slate-500 transition hover:border-purple-400/30 hover:text-slate-200"
+              className="rounded-full border border-white/10 px-2 py-0.5 text-[10px] text-slate-500 transition hover:border-white/30 hover:text-slate-200"
             >
               {symbol}
             </button>
@@ -354,7 +354,7 @@ export default function MarketSearch({
                 onClick={() => syncToBacktest(hit.symbol)}
                 title={t.syncBacktest}
                 aria-label={t.syncBacktest}
-                className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-400 transition hover:border-purple-400/35 hover:text-purple-200"
+                className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-400 transition hover:border-white/35 hover:text-white"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -390,7 +390,7 @@ export default function MarketSearch({
               <button
                 type="button"
                 onClick={() => syncToBacktest(loaded.symbol)}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] text-slate-300 transition hover:border-purple-400/35 hover:text-white"
+                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] text-slate-300 transition hover:border-white/35 hover:text-white"
               >
                 {t.syncBacktest}
               </button>

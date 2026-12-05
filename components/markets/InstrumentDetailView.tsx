@@ -90,7 +90,7 @@ export default async function InstrumentDetailView({symbol, from}: {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href={`${basePath}?lang=zh`}
-                className="btn-primary rounded-full px-6 py-2.5 text-sm font-medium text-white"
+                className="btn-primary rounded-full px-6 py-2.5 text-sm font-medium"
               >
                 {tx.switchToChinese}
               </Link>
@@ -135,7 +135,7 @@ export default async function InstrumentDetailView({symbol, from}: {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href={plan === "free" ? "/pricing" : "/register"}
-                className="btn-primary rounded-full px-6 py-2.5 text-sm font-medium text-white"
+                className="btn-primary rounded-full px-6 py-2.5 text-sm font-medium"
               >
                 {plan === "free" ? tm.upgradeCta : tm.registerCta}
               </Link>

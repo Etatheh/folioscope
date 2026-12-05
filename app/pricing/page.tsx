@@ -66,7 +66,7 @@ export default async function PricingPage() {
         <div className="mt-14 text-center">
           <Link
             href="/register"
-            className="btn-primary inline-block rounded-full px-8 py-3.5 text-sm font-semibold text-white"
+            className="btn-primary inline-block rounded-full px-8 py-3.5 text-sm font-semibold"
           >
             {zh ? "免费开始" : "Start for free"}
           </Link>

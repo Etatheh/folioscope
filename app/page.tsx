@@ -92,7 +92,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
             <p className="mt-5 text-4xl font-semibold text-white">{getBillingCopy(plan.id, "monthly", lang).price}<span className="text-sm font-normal text-slate-500"> {getBillingCopy(plan.id, "monthly", lang).period}</span></p>
             <p className="mt-2 text-sm text-slate-400">{plan.tagline[lang]}</p>
             <ul className="mt-7 mb-8 space-y-3 text-sm text-slate-400">{getPlanFeatures(plan.id, lang).map(f => <li key={f} className="flex gap-3"><span className="text-emerald-400" aria-hidden="true">✓</span>{f}</li>)}</ul>
-            <Link href={plan.id === "free" ? "/register" : "/pricing"} className={`mt-auto block rounded-full py-3 text-center text-sm font-medium text-white ${plan.highlight ? "btn-primary" : "btn-secondary"}`}>{plan.id === "free" ? (zh ? "免费开始" : "Start for free") : (zh ? "了解 Pro" : "See Pro details")}</Link>
+            <Link href={plan.id === "free" ? "/register" : "/pricing"} className={`mt-auto block rounded-full py-3 text-center text-sm font-medium ${plan.highlight ? "btn-primary" : "btn-secondary text-white"}`}>{plan.id === "free" ? (zh ? "免费开始" : "Start for free") : (zh ? "了解 Pro" : "See Pro details")}</Link>
             <LegalInlineLinks className="mt-3" />
           </Reveal>)}</StaggerGroup>
         </StaggerGroup>

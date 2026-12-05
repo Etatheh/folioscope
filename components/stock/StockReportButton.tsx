@@ -431,7 +431,7 @@ function ReportDialog({
                         aria-pressed={reportLang === code}
                         className={`rounded-full px-2.5 py-1 text-[10px] font-medium transition ${
                           reportLang === code
-                            ? "bg-gradient-to-r from-blue-500/30 to-purple-500/35 text-white"
+                            ? "button-light"
                             : "text-slate-500 hover:text-slate-200"
                         }`}
                       >

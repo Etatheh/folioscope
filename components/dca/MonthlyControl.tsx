@@ -87,7 +87,7 @@ export default function MonthlyControl({
             setEditing(true);
           }}
           title={label}
-          className="w-16 shrink-0 cursor-text rounded-md border border-transparent px-1.5 py-0.5 text-right text-xs font-medium tabular-nums text-slate-200 transition hover:border-purple-400/30 hover:bg-white/[0.04] disabled:cursor-not-allowed disabled:opacity-40"
+          className="w-16 shrink-0 cursor-text rounded-md border border-transparent px-1.5 py-0.5 text-right text-xs font-medium tabular-nums text-slate-200 transition hover:border-white/30 hover:bg-white/[0.04] disabled:cursor-not-allowed disabled:opacity-40"
         >
           ${value}
         </button>

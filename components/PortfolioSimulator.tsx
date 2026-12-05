@@ -322,7 +322,7 @@ export default function PortfolioSimulator({
                 }}
                 className={`rounded-md px-2 py-1 transition ${
                   i === activeRange
-                    ? "bg-gradient-to-r from-blue-500/30 to-purple-500/30 text-white"
+                    ? "button-light"
                     : "text-slate-500 hover:text-slate-200"
                 }`}
               >
@@ -371,7 +371,7 @@ export default function PortfolioSimulator({
                 onClick={() => toggle(symbol)}
                 className={`rounded-full border px-2.5 py-1 text-xs transition ${
                   on
-                    ? "border-purple-400/40 bg-purple-500/15 text-white"
+                    ? "border-white button-light"
                     : "border-white/10 bg-white/[0.03] text-slate-500 hover:border-white/20 hover:text-slate-300"
                 }`}
               >
@@ -394,7 +394,7 @@ export default function PortfolioSimulator({
               <button
                 type="button"
                 onClick={equalize}
-                className="text-[11px] text-purple-400 transition hover:text-purple-300"
+                className="text-[11px] text-zinc-300 transition hover:text-white"
               >
                 {t.equalWeight}
               </button>

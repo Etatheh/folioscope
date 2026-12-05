@@ -453,7 +453,7 @@ export default function SimulatorWorkbench({
 
       <div className={styles.parameters}>
         {mode === "lump" ? (
-          <label className="flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] text-slate-500">
+          <label className={`flex min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-[11px] ${styles.control}`}>
             <span className="whitespace-nowrap">{t.startingCapital}</span>
             <span className="text-slate-300">$</span>
             <input
@@ -473,7 +473,7 @@ export default function SimulatorWorkbench({
           </label>
         ) : (
           <>
-            <label className="flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] text-slate-500">
+            <label className={`flex min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-[11px] ${styles.control}`}>
               <span className="whitespace-nowrap">Initial Deposit</span>
               <span className="text-slate-300">$</span>
               <input
@@ -491,7 +491,10 @@ export default function SimulatorWorkbench({
                 aria-label="Initial Deposit"
               />
             </label>
-            <div className="min-w-0">
+            <div
+              className={`min-w-0 ${styles.recurring}`}
+              style={{ "--weight-position": `${(contribution - MIN_MONTHLY) / (MAX_MONTHLY - MIN_MONTHLY) * 100}%` } as CSSProperties}
+            >
               <MonthlyControl
                 label="Recurring Amount"
                 value={contribution}
@@ -526,8 +529,8 @@ export default function SimulatorWorkbench({
 
         {mode === "dca" && (
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <span className="text-[11px] text-slate-500">Frequency</span>
-            <div className="flex items-center rounded-xl border border-white/10 bg-white/[0.04] p-0.5">
+            <span className="text-[11px] text-slate-400">Frequency</span>
+            <div className={`flex items-center rounded-xl border p-0.5 ${styles.control}`}>
               {(
                 [
                   { key: "weekly", label: "Weekly" },
@@ -541,8 +544,8 @@ export default function SimulatorWorkbench({
                   onClick={() => setFrequency(option.key)}
                   className={`rounded-lg px-2 py-1 text-[10px] font-medium transition ${
                     frequency === option.key
-                      ? "bg-gradient-to-r from-blue-500/30 to-purple-500/30 text-white"
-                      : "text-slate-500 hover:text-slate-200"
+                      ? styles.selectedFrequency
+                      : "text-slate-400 hover:text-slate-200"
                   }`}
                 >
                   {option.label}
@@ -564,9 +567,9 @@ export default function SimulatorWorkbench({
           }`}
         >
         <div className="min-h-0">
-          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+          <div className={`rounded-xl border p-3 ${styles.panelSurface}`}>
             <div className="flex flex-wrap items-end gap-2.5">
-              <label className="flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] text-slate-500">
+              <label className={`flex min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-[11px] ${styles.control}`}>
                 <span className="whitespace-nowrap">Start Date</span>
                 <input
                   type="date"
@@ -588,7 +591,7 @@ export default function SimulatorWorkbench({
                   aria-label="Start Date"
                 />
               </label>
-              <label className="flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] text-slate-500">
+              <label className={`flex min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-[11px] ${styles.control}`}>
                 <span className="whitespace-nowrap">End Date</span>
                 <input
                   type="date"
@@ -611,7 +614,7 @@ export default function SimulatorWorkbench({
                 />
               </label>
               <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                <span className="text-[10px] uppercase tracking-wider text-slate-600">
+                <span className="text-[10px] uppercase tracking-wider text-slate-400">
                   Scenarios
                 </span>
                 {CUSTOM_SCENARIOS.map((scenario) => (
@@ -632,10 +635,10 @@ export default function SimulatorWorkbench({
                       setCustomEnd(end < start ? start : end);
                       setCustomActive(true);
                     }}
-                    className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] text-zinc-400 transition hover:border-purple-400/35 hover:bg-purple-500/10 hover:text-white"
+                    className={`rounded-md border px-2.5 py-1 text-[10px] transition ${styles.control} ${styles.secondaryAction}`}
                   >
                     <span className="font-medium">{scenario.label}</span>
-                    <span className="ml-1 text-slate-600">
+                    <span className="ml-1 text-slate-400">
                       {scenario.range}
                     </span>
                   </button>
@@ -649,9 +652,9 @@ export default function SimulatorWorkbench({
 
       <section className={`${styles.panel} ${styles.portfolio}`} aria-label={t.assets}>
         <div className={styles.sectionHeading}>
-          <h3>{t.assets} <span className="ml-2 text-zinc-500">/ {selected.length.toString().padStart(2, "0")}</span></h3>
+          <h3>{t.assets} <span className="ml-2 text-slate-400">/ {selected.length.toString().padStart(2, "0")}</span></h3>
           {syncingSymbol && (
-            <span className="text-[10px] text-purple-300">
+            <span className="text-[10px] text-indigo-300">
               {syncingSymbol} · {dict[lang].watchlist.syncing}
             </span>
           )}
@@ -732,10 +735,10 @@ export default function SimulatorWorkbench({
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="min-w-0 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3"
+                className="min-w-0 rounded-xl border p-3"
                 data-metric={stat.label}
               >
-                <p className="truncate text-[11px] text-slate-600">{stat.label}</p>
+                <p className="truncate text-[11px] text-slate-400">{stat.label}</p>
                 <p
                   className={`mt-1 truncate text-base font-semibold tabular-nums ${stat.tone}`}
                 >
@@ -792,7 +795,7 @@ export default function SimulatorWorkbench({
           </section>
         </>
       ) : (
-        <p className="mt-5 rounded-xl border border-white/5 bg-white/[0.02] p-4 text-sm text-slate-500">
+        <p className={`mt-5 rounded-xl border p-4 text-sm text-slate-400 ${styles.panelSurface}`}>
           {selected.length > 0
             ? "No overlapping price history for this date range."
             : t.empty}

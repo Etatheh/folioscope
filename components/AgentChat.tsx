@@ -63,7 +63,7 @@ export default function AgentChat({ lang }: { lang: Lang }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={t.open}
-        className="fixed bottom-6 right-5 z-50 flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-3 text-sm font-medium text-white shadow-lg shadow-purple-500/30 transition hover:-translate-y-0.5 sm:right-6"
+        className="fixed bottom-6 right-5 z-50 flex items-center gap-2 rounded-full button-light px-4 py-3 text-sm font-medium shadow-lg transition hover:-translate-y-0.5 sm:right-6"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
           <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3Z" strokeLinecap="round" strokeLinejoin="round" />
@@ -102,7 +102,7 @@ export default function AgentChat({ lang }: { lang: Lang }) {
                       key={q}
                       type="button"
                       onClick={() => send(q)}
-                      className="rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-xs text-slate-300 transition hover:text-white"
+                      className="rounded-full border border-white button-light px-3 py-1 text-xs transition"
                     >
                       {q}
                     </button>
@@ -149,7 +149,7 @@ export default function AgentChat({ lang }: { lang: Lang }) {
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="btn-primary rounded-xl px-3 py-2 text-xs text-white disabled:opacity-40"
+              className="btn-primary rounded-xl px-3 py-2 text-xs disabled:opacity-40"
             >
               {t.send}
             </button>

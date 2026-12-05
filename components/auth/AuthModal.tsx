@@ -354,7 +354,7 @@ export default function AuthModal({
         <button
           type="button"
           onClick={() => setView("terms")}
-          className="text-slate-300 underline decoration-white/20 decoration-dotted underline-offset-2 transition hover:text-purple-300"
+          className="text-slate-300 underline decoration-white/20 decoration-dotted underline-offset-2 transition hover:text-white"
         >
           {t.legal.terms}
         </button>
@@ -362,7 +362,7 @@ export default function AuthModal({
         <button
           type="button"
           onClick={() => setView("privacy")}
-          className="text-slate-300 underline decoration-white/20 decoration-dotted underline-offset-2 transition hover:text-purple-300"
+          className="text-slate-300 underline decoration-white/20 decoration-dotted underline-offset-2 transition hover:text-white"
         >
           {t.legal.privacy}
         </button>
@@ -370,7 +370,7 @@ export default function AuthModal({
         <button
           type="button"
           onClick={() => setView("disclaimer")}
-          className="text-slate-300 underline decoration-white/20 decoration-dotted underline-offset-2 transition hover:text-purple-300"
+          className="text-slate-300 underline decoration-white/20 decoration-dotted underline-offset-2 transition hover:text-white"
         >
           {t.legal.disclaimer}
         </button>
@@ -478,7 +478,7 @@ export default function AuthModal({
         <button
           type="submit"
           disabled={busy !== null}
-          className="btn-primary w-full whitespace-nowrap rounded-xl py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-primary w-full whitespace-nowrap rounded-xl py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy === "email"
             ? mode === "login"
@@ -500,7 +500,7 @@ export default function AuthModal({
             setNotice(null);
             setPassword("");
           }}
-          className="font-medium text-purple-300 transition hover:text-purple-200"
+          className="font-medium text-slate-200 transition hover:text-white"
         >
           {mode === "login" ? t.toSignup : t.toLogin}
         </button>
@@ -557,7 +557,7 @@ export default function AuthModal({
       <button
         type="button"
         onClick={() => setView("auth")}
-        className="btn-primary mt-5 w-full whitespace-nowrap rounded-xl py-3 text-sm font-semibold text-white"
+        className="btn-primary mt-5 w-full whitespace-nowrap rounded-xl py-3 text-sm font-semibold"
       >
         {t.legalBack}
       </button>

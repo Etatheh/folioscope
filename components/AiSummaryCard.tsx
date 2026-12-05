@@ -148,7 +148,7 @@ export default function AiSummaryCard({
               type="button"
               onClick={generate}
               disabled={busy}
-              className="rounded-lg border border-purple-400/25 bg-purple-500/10 px-3 py-1.5 text-[11px] font-medium text-purple-200 transition hover:border-purple-400/45 hover:text-white disabled:opacity-50"
+              className="rounded-lg border border-white button-light px-3 py-1.5 text-[11px] font-medium transition disabled:opacity-50"
             >
               {summary ? t.regenerate : t.generate}
             </button>

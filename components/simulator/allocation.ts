@@ -1,6 +1,6 @@
 /** Muted, distinct colors shared by chips, sliders and allocation sectors. */
 export const ASSET_COLORS = [
-  "#59C9A5", "#71B5E8", "#DBB76B", "#A89BE0", "#DD9185",
+  "#10B981", "#38BDF8", "#F59E0B", "#818CF8", "#FB7185",
   "#69BCBD", "#B5C780", "#D79DBE", "#889ED1", "#C6AE91",
 ] as const;
 

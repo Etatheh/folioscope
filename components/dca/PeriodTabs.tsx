@@ -62,20 +62,20 @@ export default function PeriodTabs({
               }
               if (!unavailable) onChange(period.key);
             }}
-            className={`relative flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
-              selected ? "text-white" : "text-slate-500 hover:text-slate-200"
+            className={`group/period relative flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
+              selected ? "text-[#09090B]" : "text-slate-500 hover:text-slate-200"
             }`}
           >
             {selected && (
               <motion.span
                 layoutId="dca-period-pill"
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/30 to-purple-500/30 ring-1 ring-purple-400/30"
+                className="absolute inset-0 rounded-full bg-white group-hover/period:bg-zinc-100"
               />
             )}
             <span className="relative">{label}</span>
             {period.pro && (
-              <span className="relative rounded bg-gradient-to-r from-amber-400/25 to-purple-400/25 px-1 py-px text-[8px] font-bold tracking-wider text-amber-300">
+              <span className="relative rounded bg-gradient-to-r from-amber-400/25 to-purple-400/25 px-1 py-px text-[8px] font-bold tracking-wider text-amber-300 group-aria-selected/period:text-amber-900">
                 PRO
               </span>
             )}
@@ -88,9 +88,9 @@ export default function PeriodTabs({
           role="tab"
           aria-selected={custom.active}
           onClick={() => (custom.locked ? custom.onUpgrade() : custom.onSelect())}
-          className={`relative flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors ${
+          className={`group/period relative flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors ${
             custom.active
-              ? "text-white"
+              ? "text-[#09090B]"
               : "text-slate-500 hover:text-slate-200"
           }`}
         >
@@ -98,12 +98,12 @@ export default function PeriodTabs({
             <motion.span
               layoutId="dca-period-pill"
               transition={{ type: "spring", stiffness: 420, damping: 34 }}
-              className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/30 to-purple-500/30 ring-1 ring-purple-400/30"
+              className="absolute inset-0 rounded-full bg-white group-hover/period:bg-zinc-100"
             />
           )}
           <span className="relative">Custom</span>
           {custom.locked && (
-            <span className="relative rounded bg-gradient-to-r from-amber-400/25 to-purple-400/25 px-1 py-px text-[8px] font-bold tracking-wider text-amber-300">
+            <span className="relative rounded bg-gradient-to-r from-amber-400/25 to-purple-400/25 px-1 py-px text-[8px] font-bold tracking-wider text-amber-300 group-aria-selected/period:text-amber-900">
               ✦ PRO
             </span>
           )}
